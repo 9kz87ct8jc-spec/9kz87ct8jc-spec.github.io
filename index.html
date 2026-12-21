@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포켓툴 — 회원가입 없이 바로 쓰는 무료 웹툴</title>
+<meta name="description" content="설치·회원가입 없이 브라우저에서 바로 쓰는 무료 웹툴 모음. 인스타 줄바꿈 정리와 실수령액 계산기, PDF·HEIC 변환, 주휴수당·퇴직금 계산기까지 한 번에 이동하세요.">
+<meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="b17efe66256cadcfd5450f68ec142279948c7a6d" />
+<link rel="canonical" href="https://9kz87ct8jc-spec.github.io/">
+<meta name="theme-color" content="#3155d4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="포켓툴">
+<meta property="og:url" content="https://9kz87ct8jc-spec.github.io/">
+<meta property="og:title" content="포켓툴 — 회원가입 없이 바로 쓰는 무료 웹툴">
+<meta property="og:description" content="설치·회원가입 없이 브라우저에서 바로 쓰는 무료 웹툴 모음.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="포켓툴 — 무료 웹툴 모음">
+<meta name="twitter:description" content="설치·회원가입 없이 브라우저에서 바로 쓰는 무료 웹툴 모음.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233155d4'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --ink:#161c2d;
+  --muted:#5d6680;
+  --line:#e3e8f2;
+  --accent:#3155d4;
+  --accent-soft:#eaf0ff;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.6;
+  display:flex;
+  flex-direction:column;
+}
+.wrap{
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+  padding:56px 20px 40px;
+  flex:1;
+}
+header{text-align:center;margin-bottom:36px}
+.badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.02em;
+  margin-bottom:14px;
+}
+h1{
+  margin:0 0 10px;
+  font-size:clamp(28px,6vw,38px);
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.25;
+}
+header p{
+  margin:0 auto;
+  max-width:520px;
+  color:var(--muted);
+  font-size:15.5px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+}
+@media(min-width:620px){
+  .cards{grid-template-columns:1fr 1fr}
+}
+.card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:24px 22px 20px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  color:inherit;
+  text-decoration:none;
+  box-shadow:0 2px 10px rgba(22,28,45,.04);
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.card:hover,.card:focus-visible{
+  transform:translateY(-2px);
+  border-color:var(--accent);
+  box-shadow:0 10px 24px rgba(49,85,212,.12);
+  outline:none;
+}
+.card:focus-visible{box-shadow:0 0 0 3px var(--accent-soft),0 10px 24px rgba(49,85,212,.12)}
+.icon{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:21px;
+}
+.card h2{
+  margin:4px 0 0;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.card .desc{
+  margin:0;
+  color:var(--muted);
+  font-size:14.5px;
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:2px;
+}
+.tag{
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--accent);
+  background:var(--accent-soft);
+  padding:3px 9px;
+  border-radius:8px;
+}
+.go{
+  margin-top:auto;
+  padding-top:14px;
+  color:var(--accent);
+  font-size:14.5px;
+  font-weight:700;
+}
+.go::after{content:" →"}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  padding:0 20px 28px;
+}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">무료 웹툴 · 설치 없음</span>
+    <h1>포켓툴</h1>
+    <p>회원가입 없이 브라우저에서 바로 쓰는 작은 도구 모음.<br>필요한 도구를 골라 바로 열어 보세요.</p>
+  </header>
+
+  <main class="cards">
+    <a class="card" href="https://9kz87ct8jc-spec.github.io/daily-tools/">
+      <span class="icon" aria-hidden="true">🧰</span>
+      <h2>daily-tools</h2>
+      <p class="desc">일상에서 자주 쓰는 4가지 도구를 한 페이지에.</p>
+      <span class="tags">
+        <span class="tag">인스타 줄바꿈 정리</span>
+        <span class="tag">실수령액 계산기</span>
+        <span class="tag">사진 비율 자르기</span>
+        <span class="tag">더치페이 정산</span>
+      </span>
+      <span class="go">도구 열기</span>
+    </a>
+
+    <a class="card" href="https://9kz87ct8jc-spec.github.io/work-tools/">
+      <span class="icon" aria-hidden="true">🗂️</span>
+      <h2>work-tools</h2>
+      <p class="desc">회사·업무에서 바로 쓰는 4가지 도구를 한 페이지에.</p>
+      <span class="tags">
+        <span class="tag">PDF → JPG</span>
+        <span class="tag">HEIC → JPG</span>
+        <span class="tag">텍스트 정리</span>
+        <span class="tag">주휴수당·퇴직금 계산기</span>
+      </span>
+      <span class="go">도구 열기</span>
+    </a>
+  </main>
+</div>
+
+<footer>
+  <p>모든 도구는 브라우저에서만 동작하며, 입력한 내용은 서버로 전송되지 않습니다.</p>
+</footer>
+</body>
+</html>
