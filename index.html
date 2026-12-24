@@ -154,6 +154,29 @@ footer{
   padding:0 20px 28px;
 }
 footer p{margin:0}
+
+/* 광고 자리 (승인 전에는 숨김, 코드 없음) */
+.ad-slot{display:none}
+.ad-slot.on{display:block;max-width:728px;margin:28px auto 0;text-align:center;overflow:hidden}
+/* 소개·FAQ */
+.about{margin-top:36px;padding:24px 22px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(22,28,45,.04)}
+.about h2{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.about h2 + p{margin-top:0}
+.about p{color:#3a4358;font-size:14.5px}
+.about ul{margin:6px 0 14px;padding-left:19px;color:#3a4358;font-size:14.5px}
+.about li + li{margin-top:4px}
+.about li b{color:var(--ink)}
+.about a{word-break:break-all}
+.about .faq-title{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.about details{border-top:1px solid var(--line)}
+.about details:first-of-type{border-top:0}
+.about summary{cursor:pointer;list-style:none;padding:12px 26px 12px 0;font-weight:700;font-size:15px;position:relative}
+.about summary::-webkit-details-marker{display:none}
+.about summary::after{content:"+";position:absolute;right:4px;top:11px;font-size:18px;color:#8a93a6;font-weight:400}
+.about details[open] summary::after{content:"−"}
+.about .body{padding:0 0 14px;color:#4a5466;font-size:14px;line-height:1.75}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:0 0 10px;padding:0;list-style:none}
+.foot-links a{font-size:13px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -191,10 +214,58 @@ footer p{margin:0}
       <span class="go">도구 열기</span>
     </a>
   </main>
+
+  <!-- =========================================================================
+       [광고 자리 1 · 허브 하단] 지금은 숨김 상태입니다 (광고 코드 없음, 광고 미게재)
+       · 승인 후: 아래 div의 class="ad-slot" → class="ad-slot on" 으로 바꾸면 자리가 나타납니다.
+       · 이어서 각 '여기에 붙여넣기' 주석 자리에 발급받은 광고 코드를 그대로 넣으세요.
+       ========================================================================= -->
+  <div class="ad-slot" id="adSlotHub">
+    <!-- [여기에 붙여넣기 · 카카오 애드핏] 예: <ins class="kakao_ad_area" style="display:none;" data-ad-unit="발급받은_광고단위_ID" data-ad-width="320" data-ad-height="100"></ins> <script src="//t1.daumcdn.net/kas/static/ba.min.js" async></script> -->
+    <!-- [여기에 붙여넣기 · 구글 애드센스] 예: <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-발급받은_게시자_ID" data-ad-slot="발급받은_광고슬롯_ID" data-ad-format="auto" data-full-width-responsive="true"></ins> <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+  </div>
+
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">포켓툴 소개</h2>
+    <p><b>포켓툴</b>은 회원가입·설치 없이 브라우저에서 바로 쓰는 무료 웹 도구 모음입니다. 인스타그램 줄바꿈·실수령액 계산·사진 자르기·더치페이 정산을 모은 <a href="https://9kz87ct8jc-spec.github.io/daily-tools/">daily-tools</a>와, PDF·HEIC 변환·텍스트 정리·주휴수당·퇴직금 계산을 모은 <a href="https://9kz87ct8jc-spec.github.io/work-tools/">work-tools</a> 두 페이지로 이루어져 있습니다.</p>
+    <ul>
+      <li><b>무료·회원가입 없음</b> — 앱 설치도 계정도 필요 없고, 개인정보를 받지 않습니다.</li>
+      <li><b>기기 안에서만 처리</b> — 계산·변환·사진 자르기는 브라우저 안에서 실행되며 입력한 내용과 파일이 서버로 전송되지 않습니다.</li>
+      <li><b>참고용 결과</b> — 실수령액·세금 감면·주휴수당·퇴직금 계산은 참고용이며, 실제 금액은 회사 규정과 관계 기관 기준에 따라 달라질 수 있습니다.</li>
+    </ul>
+
+    <h2 class="faq-title">자주 묻는 질문</h2>
+    <details open>
+      <summary>정말 무료인가요? 회원가입이 필요한가요?</summary>
+      <div class="body"><p>네, 포켓툴의 모든 도구는 무료이며 회원가입·로그인·앱 설치가 필요 없습니다. 주소만 열면 바로 쓸 수 있습니다.</p></div>
+    </details>
+    <details>
+      <summary>입력한 내용이나 파일이 서버로 전송되나요?</summary>
+      <div class="body"><p>아니요. 두 사이트의 모든 도구는 브라우저 안에서만 동작합니다. 해시태그 세트·급여 조건·입금 계좌·급여 계산 조건 같은 설정값만 이 브라우저의 localStorage에 저장되며, 각 도구의 삭제 버튼이나 브라우저 데이터 삭제로 지울 수 있습니다.</p></div>
+    </details>
+    <details>
+      <summary>휴대폰이나 태블릿에서도 쓸 수 있나요?</summary>
+      <div class="body"><p>네. 화면 폭에 맞춰 배치가 바뀌므로 스마트폰·태블릿·PC의 최신 브라우저에서 모두 쓸 수 있습니다. work-tools의 PDF·HEIC 변환은 첫 방문 때 변환 엔진을 내려받기 위해 인터넷 연결이 필요합니다.</p></div>
+    </details>
+    <details>
+      <summary>광고가 표시되나요? 쿠키를 사용하나요?</summary>
+      <div class="body"><p>현재 포켓툴에는 광고가 게재되고 있지 않습니다. 무료 운영을 위해 앞으로 구글 애드센스(Google AdSense)나 카카오 애드핏(Kakao AdFit) 같은 제3자 광고를 도입할 수 있으며, 광고가 게재될 때는 광고 사업자가 쿠키나 광고 식별자를 사용할 수 있습니다. 포켓툴 자체는 쿠키를 사용하지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 참고해 주세요.</p></div>
+    </details>
+    <details>
+      <summary>오류 신고나 문의는 어디로 하나요?</summary>
+      <div class="body"><p>daily-tools는 <a href="https://github.com/9kz87ct8jc-spec/daily-tools/issues" rel="noopener">daily-tools GitHub 이슈</a>에, work-tools는 <a href="https://github.com/9kz87ct8jc-spec/work-tools/issues" rel="noopener">work-tools GitHub 이슈</a>에 남겨 주시면 확인하겠습니다.</p></div>
+    </details>
+  </section>
 </div>
 
 <footer>
+  <nav class="foot-links" aria-label="사이트 안내">
+    <a href="#about">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="https://github.com/9kz87ct8jc-spec/9kz87ct8jc-spec.github.io/issues" rel="noopener">오류 신고·문의</a>
+  </nav>
   <p>모든 도구는 브라우저에서만 동작하며, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <p>© 2026 포켓툴 · 최종 업데이트 2026-12-24</p>
 </footer>
 </body>
 </html>
